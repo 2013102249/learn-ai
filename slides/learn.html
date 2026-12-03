@@ -605,6 +605,21 @@ body.sb-resizing iframe{pointer-events:none;}
 .lang-dd-btn .ico-globe{width:17px;height:17px;flex:none;}
 .xa-group-txt{display:none;}
 
+/* 原作者署名：本项目按 AGPL-3.0 开源，部署与二次传播必须保留署名。
+   桌面端显示完整署名，窄屏只留姓名，避免挤掉顶栏主操作。 */
+body .topbar .author-credit{
+  display:inline-flex;align-items:center;gap:6px;flex-shrink:0;
+  height:var(--xa-ctl-h);padding:0 10px;
+  border:1px solid var(--topbar-border);border-radius:var(--xa-ctl-r);
+  color:var(--tb-text-s);font-size:12px;font-weight:600;
+  text-decoration:none;white-space:nowrap;
+  transition:background .18s,color .18s;
+}
+body .topbar .author-credit:hover{background:var(--tb-hover);color:var(--tb-text-h);}
+body .topbar .author-credit svg{width:15px;height:15px;flex:none;}
+body .topbar .author-credit b{color:var(--tb-text-h);font-weight:700;}
+@media(max-width:900px){body .topbar .author-credit .credit-prefix{display:none;}body .topbar .author-credit{padding:0 8px;}}
+
 .share-toast{
   position:fixed;left:50%;bottom:84px;
   transform:translateX(-50%) translateY(16px);
@@ -1123,6 +1138,10 @@ pointer-events:auto!important;user-select:auto!important;}
   <a class="xa-group" href="assets/group-qrcode.png?v=20260817a" title="交流群 · 公众号 · 推特">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
     <span class="xa-group-txt">交流群</span>
+  </a>
+  <a class="author-credit" href="https://luoxiaoshan.cn" target="_blank" rel="noopener noreferrer" title="课程原作者：洛小山 · 本项目遵循 AGPL-3.0，二次部署请保留署名">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span class="credit-prefix">原作者：</span><b>洛小山</b>
   </a>
   <span id="authSlot"></span>
 </div>
@@ -2207,3 +2226,4 @@ pointer-events:auto!important;user-select:auto!important;}
 <script src="/pwa-install.js?v=20260901c"></script>
 </body>
 </html>
+
